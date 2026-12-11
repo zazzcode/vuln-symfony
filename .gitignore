@@ -21,3 +21,6 @@
 
 /public/uploads/avatars/
 .idea/
+###> zazzles ###
+.zazzles/ephemeral/
+###< zazzles ###
