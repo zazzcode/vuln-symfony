@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 EXPOSE 80
 
 WORKDIR /app
@@ -10,6 +10,8 @@ ENV TZ=Etc/UTC
 RUN apt-get install -y tzdata cron
 RUN apt-get install -y apache2 libapache2-mod-php php composer curl git unzip mysql-server mysql-client
 RUN apt-get install -y php-xml php-intl php-curl php-mbstring php-mysql php-sqlite3 php-zip php-gd php-imagick
+# Verify the CLI used by Composer and the module serving application requests.
+RUN php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 3 ? 0 : 1);' && a2query -m php8.3
 RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # PHP Extensions
